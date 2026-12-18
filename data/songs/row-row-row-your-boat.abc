@@ -1,0 +1,15 @@
+X:1
+T:Row, Row, Row Your Boat
+% level: Beginner
+C:Traditional
+M:6/8
+L:1/8
+Q:3/8=60
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+[V:RH] !1!C3 C3 | C2 D E3 | E2 D E2 F | G6 |
+[V:LH] !5!C,6 | C,6 | C,6 | C,6 |
+[V:RH] !5!c c c !3!G G G | !2!E E E !1!C C C | !5!G2 !4!F !3!E2 !2!D | !1!C6 |]
+[V:LH] C,6 | C,6 | !1!G,6 | !5!C,6 |]

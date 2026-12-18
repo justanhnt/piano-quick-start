@@ -1,0 +1,19 @@
+X:1
+T:Old MacDonald Had a Farm
+% level: Beginner
+C:Traditional
+M:4/4
+L:1/4
+Q:1/4=104
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:G
+[V:RH] !3!G G G !1!D | !2!E E D2 | !5!B B !4!A A | !3!G3 D |
+[V:LH] !1!G,4 | !5!C,2 !1!G,2 | G,2 !4!D,2 | G,4 |
+[V:RH] G G G D | E E D2 | B B A A | G3 D/D/ |
+[V:LH] G,4 | C,2 G,2 | G,2 D,2 | G,4 |
+[V:RH] G G G D/D/ | G G G2 | G/G/ G G/G/ G | G/G/ G/G/ G G |
+[V:LH] G,4 | G,4 | G,4 | G,4 |
+[V:RH] G G G D | E E D2 | B B A A | G4 |]
+[V:LH] G,4 | C,2 G,2 | G,2 D,2 | G,4 |]
