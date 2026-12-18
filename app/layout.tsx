@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { DM_Mono, Fraunces, Karla } from "next/font/google";
+import { Be_Vietnam_Pro, DM_Mono, Fraunces } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display", axes: ["opsz", "SOFT"] });
-const body = Karla({ subsets: ["latin"], variable: "--font-body" });
+// Both text faces carry Vietnamese, so song titles with diacritics render in one font.
+const display = Fraunces({ subsets: ["latin", "vietnamese"], variable: "--font-display", axes: ["opsz", "SOFT"] });
+const body = Be_Vietnam_Pro({ subsets: ["latin", "vietnamese"], weight: ["400", "600", "700"], variable: "--font-body" });
 const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
