@@ -29,7 +29,7 @@ function HandDrawing({ hand, notes, hits, muted }: { hand: Hand; notes: StepNote
           ))}
         </span>
       </div>
-      <svg viewBox="0 0 180 214" role="img" aria-label={
+      <svg viewBox="-16 0 212 214" preserveAspectRatio="xMidYMid meet" role="img" aria-label={
         resting ? `${hand === "L" ? "Left" : "Right"} hand rests`
           : `${hand === "L" ? "Left" : "Right"} hand plays ${notes.map((n) => `${midiToName(n.midi)}${n.finger ? ` with finger ${n.finger}` : ""}`).join(" and ")}`
       }>
@@ -46,16 +46,10 @@ function HandDrawing({ hand, notes, hits, muted }: { hand: Hand; notes: StepNote
           );
         })}
       </svg>
-      <p className="hand-tip">
-        {muted ? "\u00a0" : resting ? "Keep it relaxed" : notes.map((n) =>
-          n.finger ? `${FINGER_NAMES[n.finger]} (${n.finger}) on ${midiToName(n.midi)}` : `${midiToName(n.midi)}`,
-        ).join(" + ")}
-      </p>
     </div>
   );
 }
 
-const FINGER_NAMES = ["", "Thumb", "Index", "Middle", "Ring", "Little"];
 
 export default function Hands({ notes, hits, show, children }: {
   notes: StepNote[];

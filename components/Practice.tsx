@@ -275,15 +275,46 @@ export default function Practice({ song }: { song: Song }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [engine, engine.done]);
 
+  const notice = following ? ""
+    : mic === "blocked" ? "The microphone is not available. Allow it for this page in your browser, or tap the keys."
+    : midi === "none" ? "No MIDI keyboard found yet. Plug one in and it connects by itself."
+    : midi === "unsupported" ? "This browser cannot use MIDI keyboards. The microphone works everywhere."
+    : "";
+
+  // Everything sits in one screen: header, controls, sheet beside the step
+  // panel, and the keyboard along the bottom. Only the sheet scrolls.
   return (
     <div className="practice">
+      <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={position} aria-label="Song progress">
+        <span style={{ width: `${(position / Math.max(1, total)) * 100}%` }} />
+      </div>
+
       <div className="practice-head">
-        <div>
-          <Link href="/" className="back">← All songs</Link>
-          <h1>{song.title}</h1>
-          <p className="byline">
-            {song.composer && <>{song.composer} · </>}{song.meter} · key of {song.key} · ♩ = {song.qpm}
-          </p>
+        <div className="head-title">
+          <Link href="/" className="back" aria-label="All songs">←</Link>
+          <div>
+            <h1>{song.title}</h1>
+            <p className="byline">
+              {song.composer && <>{song.composer} · </>}{song.meter} · key of {song.key} · ♩ = {song.qpm}
+            </p>
+          </div>
+        </div>
+        {available.length > 1 && (
+          <div className="segmented" role="group" aria-label="Which hands">
+            {available.map((h) => (
+              <button key={h} type="button" className={`seg seg-${h}`} aria-pressed={hands === h} onClick={() => { setHands(h); setFeedback(null); }}>
+                {HAND_LABEL[h]}
+              </button>
+            ))}
+          </div>
+        )}
+        <div className="modes" role="group" aria-label="Mode">
+          <button type="button" className="mode" aria-pressed={following} onClick={() => switchMode("follow")} title="The song runs at your pace. Watch the keys and play with it.">
+            Follow along
+          </button>
+          <button type="button" className="mode" aria-pressed={!following} onClick={() => switchMode("practice")} title="It hears your piano and waits until each note is right.">
+            Practise &amp; listen
+          </button>
         </div>
         <dl className="stats" aria-label="Progress">
           <div><dt>Step</dt><dd>{Math.min(position + 1, total)}<small>/{total}</small></dd></div>
@@ -298,31 +329,7 @@ export default function Practice({ song }: { song: Song }) {
         </dl>
       </div>
 
-      <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={position} aria-label="Song progress">
-        <span style={{ width: `${(position / Math.max(1, total)) * 100}%` }} />
-      </div>
-
-      <div className="modes" role="group" aria-label="Mode">
-        <button type="button" className="mode" aria-pressed={following} onClick={() => switchMode("follow")}>
-          <b>Follow along</b>
-          <span>The song runs at your pace. Watch the keys and play with it.</span>
-        </button>
-        <button type="button" className="mode" aria-pressed={!following} onClick={() => switchMode("practice")}>
-          <b>Practise &amp; listen</b>
-          <span>It hears your piano and waits until each note is right.</span>
-        </button>
-      </div>
-
       <div className="toolbar">
-        {available.length > 1 && (
-          <div className="segmented" role="group" aria-label="Which hands">
-            {available.map((h) => (
-              <button key={h} type="button" className={`seg seg-${h}`} aria-pressed={hands === h} onClick={() => { setHands(h); setFeedback(null); }}>
-                {HAND_LABEL[h]}
-              </button>
-            ))}
-          </div>
-        )}
         {following ? (
           <>
             <div className="tool-group">
@@ -338,7 +345,7 @@ export default function Practice({ song }: { song: Song }) {
                 />
                 <output>{pace} bpm</output>
               </label>
-              <button type="button" className="link-button" onClick={() => setPace(song.qpm)} disabled={pace === song.qpm}>
+              <button type="button" className="link-button tempo-reset" onClick={() => setPace(song.qpm)} disabled={pace === song.qpm}>
                 Song tempo ({song.qpm})
               </button>
             </div>
@@ -375,75 +382,70 @@ export default function Practice({ song }: { song: Song }) {
           </div>
         )}
       </div>
-      {!following && mic === "blocked" && (
-        <p className="notice" role="alert">
-          The microphone is not available. Allow microphone access for this page in your browser, then try again — or tap the keys below.
-        </p>
-      )}
-      {!following && midi === "none" && <p className="notice" role="status">No MIDI keyboard found yet. Plug one in and it will connect by itself.</p>}
-      {!following && midi === "unsupported" && <p className="notice" role="status">This browser cannot use MIDI keyboards. The microphone works everywhere.</p>}
 
-      <Sheet
-        abc={song.abc}
-        now={(shown?.notes ?? []).map((n) => ({ charStart: n.charStart, hand: n.hand }))}
-        doneBefore={shown ? Math.min(...shown.notes.map((n) => n.charStart)) : engine.done ? Infinity : 0}
-      />
-
-      {engine.done && !following ? (
-        <section className="finish" aria-live="polite">
-          <p className="eyebrow">Finished</p>
-          <h2>{engine.mistakes === 0 ? "Not a single slip." : `${engine.accuracy()}% of steps clean.`}</h2>
-          <p>
-            {engine.mistakes === 0
-              ? "That was every note, in order, first time. Try it with both hands or at a steadier pulse."
-              : `${engine.mistakes} wrong ${engine.mistakes === 1 ? "note" : "notes"} along the way. The spots below are worth another go.`}
-          </p>
-          <div className="finish-actions">
-            <button type="button" className="button" onClick={() => { engine.restart(); move(0); }}>Play it again</button>
-            {trouble.map(([bar, info]) => (
-              <button key={bar} type="button" className="button button-ghost" onClick={() => move(info.first)}>
-                Bar {bar} · {info.count} {info.count === 1 ? "slip" : "slips"}
-              </button>
-            ))}
-          </div>
-        </section>
-      ) : (
-        <Hands notes={shown?.notes ?? []} hits={hits} show={hands}>
-          <section className={`step-card${feedback?.result === "wrong" && !following ? " is-wrong" : ""}`} key={feedback?.result === "wrong" ? feedback.n : "card"}>
-            <p className="eyebrow">Bar {shown?.bar ?? "–"} · step {Math.min(position + 1, total)}</p>
-            <div className="step-notes">
-              {(shown?.notes ?? []).map((n) => (
-                <span key={n.midi} className={`step-note note-${n.hand}${hits.has(n.midi) ? " is-hit" : ""}`}>
-                  <b>{midiToName(n.midi)}</b>
-                  <small>{n.hand === "R" ? "right" : "left"}{n.finger ? ` · ${n.finger}` : ""}</small>
-                </span>
-              ))}
-            </div>
-            <p className={`step-message${countIn !== null ? " is-count" : ""}`} aria-live="polite">{message}</p>
-            <div className="step-actions">
-              {following ? (
-                <>
-                  <button type="button" className="link-button" onClick={() => setFollowPos(Math.max(0, followPos - 1))} disabled={playing || followPos === 0}>← Back</button>
-                  <button type="button" className="link-button" onClick={() => { stopFollow(); setFollowPos(0); }} disabled={followPos === 0 && !playing}>Start over</button>
-                  <button type="button" className="link-button" onClick={() => setFollowPos(Math.min(total - 1, followPos + 1))} disabled={playing || followPos >= total - 1}>Next →</button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className="link-button" onClick={() => move(engine.pos - 1)} disabled={engine.pos === 0}>← Back</button>
-                  <button type="button" className="link-button" onClick={() => { engine.restart(); move(0); }}>Start over</button>
-                  <button type="button" className="link-button" onClick={() => move(engine.pos + 1)}>Skip →</button>
-                </>
-              )}
-            </div>
-          </section>
-        </Hands>
-      )}
+      <div className="stage">
+        <Sheet
+          hideTitle
+          abc={song.abc}
+          now={(shown?.notes ?? []).map((n) => ({ charStart: n.charStart, hand: n.hand }))}
+          doneBefore={shown ? Math.min(...shown.notes.map((n) => n.charStart)) : engine.done ? Infinity : 0}
+        />
+        <div className="side">
+          {engine.done && !following ? (
+            <section className="finish" aria-live="polite">
+              <p className="eyebrow">Finished</p>
+              <h2>{engine.mistakes === 0 ? "Not a single slip." : `${engine.accuracy()}% of steps clean.`}</h2>
+              <p>
+                {engine.mistakes === 0
+                  ? "That was every note, in order, first time. Try it with both hands or at a steadier pulse."
+                  : `${engine.mistakes} wrong ${engine.mistakes === 1 ? "note" : "notes"} along the way. The spots below are worth another go.`}
+              </p>
+              <div className="finish-actions">
+                <button type="button" className="button" onClick={() => { engine.restart(); move(0); }}>Play it again</button>
+                {trouble.map(([bar, info]) => (
+                  <button key={bar} type="button" className="button button-ghost" onClick={() => move(info.first)}>
+                    Bar {bar} · {info.count} {info.count === 1 ? "slip" : "slips"}
+                  </button>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <>
+            <section className={`step-card${feedback?.result === "wrong" && !following ? " is-wrong" : ""}`} key={feedback?.result === "wrong" ? feedback.n : "card"}>
+              <p className="eyebrow">Bar {shown?.bar ?? "–"} · step {Math.min(position + 1, total)}</p>
+              <div className="step-notes">
+                {(shown?.notes ?? []).map((n) => (
+                  <span key={n.midi} className={`step-note note-${n.hand}${hits.has(n.midi) ? " is-hit" : ""}`}>
+                    <b>{midiToName(n.midi)}</b>
+                    <small>{n.hand === "R" ? "right" : "left"}{n.finger ? ` · ${n.finger}` : ""}</small>
+                  </span>
+                ))}
+              </div>
+              <p className={`step-message${countIn !== null ? " is-count" : ""}`} aria-live="polite">{message}</p>
+              {notice && <p className="step-notice" role="status">{notice}</p>}
+              <div className="step-actions">
+                {following ? (
+                  <>
+                    <button type="button" className="link-button" onClick={() => setFollowPos(Math.max(0, followPos - 1))} disabled={playing || followPos === 0}>← Back</button>
+                    <button type="button" className="link-button" onClick={() => { stopFollow(); setFollowPos(0); }} disabled={followPos === 0 && !playing}>Start over</button>
+                    <button type="button" className="link-button" onClick={() => setFollowPos(Math.min(total - 1, followPos + 1))} disabled={playing || followPos >= total - 1}>Next →</button>
+                  </>
+                ) : (
+                  <>
+                    <button type="button" className="link-button" onClick={() => move(engine.pos - 1)} disabled={engine.pos === 0}>← Back</button>
+                    <button type="button" className="link-button" onClick={() => { engine.restart(); move(0); }}>Start over</button>
+                    <button type="button" className="link-button" onClick={() => move(engine.pos + 1)}>Skip →</button>
+                  </>
+                )}
+              </div>
+            </section>
+              <Hands notes={shown?.notes ?? []} hits={hits} show={hands} />
+            </>
+          )}
+        </div>
+      </div>
 
       <Keyboard low={low} high={high} targets={targets} wrong={wrong} onPress={pressKey} anyOctave={anyOctave} />
-
-      <footer className="practice-foot">
-        <span>{following ? "Tip: start slow. Raise the pace only when a run-through feels easy." : "Tip: play one note, wait for the tick, then the next. Speed comes later."}</span>
-      </footer>
     </div>
   );
 }

@@ -6,6 +6,10 @@ Learn a song on the piano one step at a time, right in your browser.
 
 Nothing to install. Open the link, pick a song, and play.
 
+![Follow along mode: the sheet music, the note to play, both hands and the keyboard on one screen](docs/follow-along.jpg)
+
+Everything you need is on one screen: the sheet music, the note to play now, which hand and finger, and the keyboard.
+
 ## How it works
 
 1. **Pick a song** from the list.
@@ -32,6 +36,10 @@ Nothing to install. Open the link, pick a song, and play.
 - Start in **Follow along** at a slow pace, then raise it.
 - Use a quiet room for the microphone, and put the phone or laptop close to the piano.
 - Single notes are recognised best. Chords and two hands together are harder for the microphone, so a wrong note there can sometimes be missed.
+
+![Practise and listen mode: a wrong key is marked in dark red and the song waits for the right note](docs/practise-and-listen.jpg)
+
+*Practise & listen: a wrong key is marked, and the song waits for the right one.*
 
 ## Songs
 

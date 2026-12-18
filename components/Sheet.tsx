@@ -15,13 +15,23 @@ interface Glyph {
 }
 
 /** Sheet music drawn by abcjs, with the notes to play now picked out per hand. */
-export default function Sheet({ abc, now = [], doneBefore = 0, follow = true }: {
+/**
+ * Blanks the title and composer lines without changing any character
+ * positions, so the page heading is not printed a second time in the score.
+ */
+function withoutTitle(abc: string): string {
+  return abc.replace(/^[TC]:.*$/gm, (line) => "%" + " ".repeat(line.length - 1));
+}
+
+export default function Sheet({ abc: source, now = [], doneBefore = 0, follow = true, hideTitle = false }: {
   abc: string;
+  hideTitle?: boolean;
   now?: SheetMark[];
   /** notes starting before this source position are drawn as already played */
   doneBefore?: number;
   follow?: boolean;
 }) {
+  const abc = hideTitle ? withoutTitle(source) : source;
   const host = useRef<HTMLDivElement>(null);
   const glyphs = useRef<Glyph[]>([]);
   const latest = useRef({ now, doneBefore, follow });
