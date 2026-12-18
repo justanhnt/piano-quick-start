@@ -1,0 +1,15 @@
+X:1
+T:London Bridge Is Falling Down
+% level: First steps
+C:Traditional
+M:4/4
+L:1/4
+Q:1/4=100
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+[V:RH] !4!G3/2 !5!A/ G !3!F | !2!E F G2 | !1!D !2!E !3!F2 | !2!E !3!F !4!G2 |
+[V:LH] !5!C,4 | C,4 | !1!G,4 | C,4 |
+[V:RH] G3/2 !5!A/ G F | E F G2 | !2!D2 !5!G2 | !3!E !1!C3 |]
+[V:LH] C,4 | C,4 | G,4 | C,4 |]
