@@ -1,53 +1,62 @@
 # Piano Quick Start
 
-Learn a song on the piano one step at a time, in the browser.
+Learn a song on the piano one step at a time, right in your browser.
 
-- **Follow along** – the song runs at a pace you choose (with a count-in and metronome); keys, hands and fingers light up in time.
-- **Practise & listen** – the page hears your piano through the microphone (or a MIDI keyboard) and waits on each step until the right notes are played. Wrong notes are counted.
+**▶ Try it online: https://justanhnt.github.io/piano-quick-start/**
 
-The site is static and is published with GitHub Pages. Songs are ABC files in [`data/songs`](data/songs).
+Nothing to install. Open the link, pick a song, and play.
 
-## Add a song
+## How it works
 
-1. Open **Add a song** on the site, write or paste the tune, and check the preview.
-2. Press **Open a pull request on GitHub**. GitHub opens with `data/songs/<name>.abc` filled in.
-3. The pull request check reads the tune. When the request is merged, the site rebuilds and the song appears.
+1. **Pick a song** from the list.
+2. **Choose a mode:**
+   - **Follow along** – the song plays at a pace you set. The keys, hands and fingers light up in time, and you play with it. Nothing is marked, so it is a good way to get to know a song.
+   - **Practise & listen** – the page listens to your piano and waits on each note until you play it right. Wrong notes are counted.
+3. **Choose your hands:** both, left only, or right only.
+4. **Play.** The screen always shows:
+   - which key to press (lit on the keyboard),
+   - which hand (blue = left, red = right),
+   - which finger (1 = thumb … 5 = little finger),
+   - where you are in the sheet music.
 
-You can also add the file by hand. What a song file needs:
+### Ways to play your notes
 
-```abc
-X:1
-T:My Song
-% level: Beginner
-C:Composer
-M:4/4
-L:1/4
-Q:1/4=90
-%%score {RH | LH}
-V:RH clef=treble
-V:LH clef=bass
-K:C
-[V:RH] !1!C D E F | G2 G2 |]
-[V:LH] !5!C,4 | !1!G,2 !5!C,2 |]
-```
+| Way | How |
+| --- | --- |
+| Real piano or keyboard | In **Practise & listen**, press **Listen to my piano** and allow the microphone. |
+| MIDI keyboard | Press **Use MIDI keyboard** (Chrome or Edge). |
+| No instrument | Tap or click the keys on the screen. |
 
-- File name: lower-case letters, digits and dashes, ending in `.abc`.
-- One voice per hand (`V:RH`, `V:LH`). With a single voice everything is the right hand.
-- Fingers: `!1!`…`!5!` before a note (1 = thumb). Mark the first note and each place the hand moves; the notes in between are filled in.
-- `% level: …` is optional and shows as a tag in the song list.
-- Repeats are read straight through, so write repeated sections out.
+### Tips
 
-## Run it locally
+- Start in **Follow along** at a slow pace, then raise it.
+- Use a quiet room for the microphone, and put the phone or laptop close to the piano.
+- Single notes are recognised best. Chords and two hands together are harder for the microphone, so a wrong note there can sometimes be missed.
+
+## Songs
+
+Beginner songs such as Twinkle Twinkle, Ode to Joy, Happy Birthday and Jingle Bells, plus Vietnamese songs: Kìa Con Bướm Vàng, Trống Cơm and Lý Cây Bông.
+
+**Want to add a song?** See [CONTRIBUTING.md](CONTRIBUTING.md). You only need to write the notes as text; no programming.
+
+## Run it on your own computer
+
+You need [Node.js](https://nodejs.org) 22 or newer.
 
 ```
 npm install
-npm run dev      # http://localhost:3000
-npm test         # parser, pitch detection and every song in data/songs
-npm run build    # static site in ./out
+npm run dev
 ```
 
-## Publish
+Then open http://localhost:3000.
 
-1. Push the project to GitHub on the `main` branch.
-2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Every push to `main` runs `.github/workflows/pages.yml`, which tests, builds and deploys the site.
+Other commands:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Checks the code and every song file. |
+| `npm run build` | Builds the website into the `out` folder. |
+
+## How the site is published
+
+The site is hosted on GitHub Pages. Every change merged into the `main` branch is tested, built and published automatically (see `.github/workflows/pages.yml`). There is no server: the songs are plain text files in [`data/songs`](data/songs).
