@@ -1,0 +1,19 @@
+X:1
+T:Ode to Joy
+C:Ludwig van Beethoven
+% level: Beginner
+M:4/4
+L:1/4
+Q:1/4=96
+%%score {RH | LH}
+V:RH clef=treble
+V:LH clef=bass
+K:C
+[V:RH] !3!E E !4!F !5!G | G F E !2!D | !1!C C D E | E>D D2 |
+[V:LH] !5!C,4 | !1!G,4 | C,4 | G,4 |
+[V:RH] E E F G | G F E D | C C D E | D>C C2 |
+[V:LH] C,4 | G,4 | C,4 | G,2 C,2 |
+[V:RH] D D E C | D E/F/ E C | D E/F/ E D | C D z2 |
+[V:LH] G,4 | G,4 | G,4 | C,2 G,2 |
+[V:RH] E E F G | G F E D | C C D E | D>C C2 |]
+[V:LH] C,4 | G,4 | C,4 | G,2 C,2 |]
